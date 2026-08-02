@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Devrynox builds games, apps, websites, Roblox experiences, Steam and indie games, tools, modeling, and animation."
+    />
+    <title>Devrynox | Game, App, and Web Developer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="night">
+    <canvas class="scene" id="scene" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Devrynox home">
+        <span class="brand-mark">DX</span>
+        <span class="brand-copy">
+          <strong>Devrynox</strong>
+          <small>Game / App / Web Developer</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#work">Builds</a>
+        <a href="#arena">Arena</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-icon" id="themeToggle" type="button" aria-label="Switch theme">
+          <span aria-hidden="true"></span>
+        </button>
+        <button class="icon-button command-icon" id="paletteToggle" type="button" aria-label="Open command palette">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Multiplatform creator</p>
+          <h1 id="hero-title">Games. Apps. Webs. Built like they matter.</h1>
+          <p class="hero-text">
+            I make Roblox games, Steam games, indie games, app experiences,
+            websites, game systems, models, and animations with a launch-focused
+            developer mindset.
+          </p>
+
+          <div class="hero-actions" aria-label="Portfolio actions">
+            <a class="button primary magnetic" href="#work">
+              <span class="button-icon arrow-icon" aria-hidden="true"></span>
+              See Builds
+            </a>
+            <a
+              class="button secondary magnetic"
+              href="mailto:devrynox@gmail.com?subject=Project%20Inquiry%20for%20Devrynox"
+            >
+              <span class="button-icon mail-icon" aria-hidden="true"></span>
+              Start a Project
+            </a>
+            <button class="button ghost magnetic" id="copyEmailHero" type="button">
+              <span class="button-icon copy-icon" aria-hidden="true"></span>
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-console reveal" aria-label="Devrynox capability console">
+          <div class="console-top">
+            <span class="live-dot"></span>
+            <span>DEVRYNOX_BUILD_SYSTEM</span>
+            <strong>ONLINE</strong>
+          </div>
+
+          <div class="console-display">
+            <div class="core-ring" aria-hidden="true">
+              <span class="core">DX</span>
+              <i class="ring ring-one"></i>
+              <i class="ring ring-two"></i>
+              <i class="ring ring-three"></i>
+            </div>
+            <div class="console-readout">
+              <span>Roblox</span>
+              <span>Steam</span>
+              <span>Indie</span>
+              <span>AAA</span>
+            </div>
+          </div>
+
+          <div class="console-grid">
+            <div>
+              <span>Scope</span>
+              <strong>Games / Apps / Web</strong>
+            </div>
+            <div>
+              <span>Code</span>
+              <strong>Luau / C++ / JS</strong>
+            </div>
+            <div>
+              <span>Art</span>
+              <strong>Models + Animation</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="ticker" aria-label="Creative focus">
+        <div class="ticker-track">
+          <span>Roblox Games</span>
+          <span>Steam Games</span>
+          <span>Indie Games</span>
+          <span>AAA Systems</span>
+          <span>First Party Polish</span>
+          <span>Apps</span>
+          <span>Websites</span>
+          <span>Modeling</span>
+          <span>Animation</span>
+          <span>Roblox Games</span>
+          <span>Steam Games</span>
+          <span>Indie Games</span>
+          <span>AAA Systems</span>
+          <span>First Party Polish</span>
+          <span>Apps</span>
+          <span>Websites</span>
+          <span>Modeling</span>
+          <span>Animation</span>
+        </div>
+      </section>
+
+      <section class="section work-section" id="work" aria-labelledby="work-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Build archive</p>
+            <h2 id="work-title">Projects with real range.</h2>
+          </div>
+          <p class="section-note">
+            Click a build to open a case-study panel. Use filters to slice the
+            portfolio by game, app, web, tools, and art work.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" aria-label="Filter projects">
+          <button class="filter is-active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="game">Games</button>
+          <button class="filter" type="button" data-filter="roblox">Roblox</button>
+          <button class="filter" type="button" data-filter="app">Apps</button>
+          <button class="filter" type="button" data-filter="web">Web</button>
+          <button class="filter" type="button" data-filter="art">Art</button>
+        </div>
+
+        <div class="project-grid">
+          <article
+            class="project-card feature reveal"
+            data-category="game roblox"
+            data-title="Roblox Combat Framework"
+            data-type="Roblox game system"
+            data-stack="Luau, Roblox Studio, replicated state, animation events"
+            data-role="Combat logic, progression loop, UI flow, animation timing"
+            data-summary="A scalable Roblox combat framework built around tight input response, clean ability states, readable hit feedback, and room to expand into quests, upgrades, bosses, and live events."
+          >
+            <div class="project-visual visual-red">
+              <span class="visual-chip">ROBLOX</span>
+              <div class="combat-glyph" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Roblox game system</p>
+              <h3>Roblox Combat Framework</h3>
+              <p>Fast abilities, responsive hit windows, and expandable live-game systems.</p>
+              <button class="text-button" type="button">Open Case Study</button>
+            </div>
+          </article>
+
+          <article
+            class="project-card reveal"
+            data-category="game"
+            data-title="Steam Indie Prototype"
+            data-type="PC game prototype"
+            data-stack="C++, JavaScript tools, gameplay scripting"
+            data-role="Prototype loop, input feel, progression structure"
+            data-summary="A Steam-ready indie prototype direction with focused mechanics, readable game feel, fast iteration hooks, and a structure designed for trailer-worthy moments."
+          >
+            <div class="project-visual visual-blue">
+              <span class="visual-chip">STEAM</span>
+              <div class="steam-glyph" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Steam / indie game</p>
+              <h3>Steam Indie Prototype</h3>
+              <p>A punchy loop built for clean game feel and replayable systems.</p>
+              <button class="text-button" type="button">Open Case Study</button>
+            </div>
+          </article>
+
+          <article
+            class="project-card reveal"
+            data-category="app"
+            data-title="Game Companion App"
+            data-type="Mobile app"
+            data-stack="JavaScript, app UI, local data, responsive views"
+            data-role="Product structure, interface design, prototype interactions"
+            data-summary="A companion app concept for player stats, builds, patch notes, inventory tracking, and quick actions that keep players connected outside the game."
+          >
+            <div class="project-visual visual-green">
+              <span class="visual-chip">APP</span>
+              <div class="phone-mock" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Mobile app</p>
+              <h3>Game Companion App</h3>
+              <p>Player stats, builds, inventory, and updates in one fast app shell.</p>
+              <button class="text-button" type="button">Open Case Study</button>
+            </div>
+          </article>
+
+          <article
+            class="project-card reveal"
+            data-category="web"
+            data-title="Creator Web Command Center"
+            data-type="Website / dashboard"
+            data-stack="HTML, CSS, JavaScript, data UI"
+            data-role="Responsive layout, interaction design, visual polish"
+            data-summary="A dashboard-style web experience for publishing projects, tracking milestones, showing build status, and presenting work like a serious studio."
+          >
+            <div class="project-visual visual-yellow">
+              <span class="visual-chip">WEB</span>
+              <div class="dashboard-mock" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Website / dashboard</p>
+              <h3>Creator Web Command Center</h3>
+              <p>A polished control room for projects, launches, and dev updates.</p>
+              <button class="text-button" type="button">Open Case Study</button>
+            </div>
+          </article>
+
+          <article
+            class="project-card reveal"
+            data-category="game"
+            data-title="AAA Systems Blueprint"
+            data-type="Game systems design"
+            data-stack="C++, C, tools thinking, performance-minded design"
+            data-role="Systems planning, gameplay architecture, polish pass"
+            data-summary="A high-production blueprint for first-party style game systems: progression, combat readability, UI clarity, performance limits, and content expansion."
+          >
+            <div class="project-visual visual-violet">
+              <span class="visual-chip">AAA</span>
+              <div class="systems-glyph" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-type">AAA / first-party systems</p>
+              <h3>AAA Systems Blueprint</h3>
+              <p>Big-game thinking for mechanics, UI clarity, and expansion.</p>
+              <button class="text-button" type="button">Open Case Study</button>
+            </div>
+          </article>
+
+          <article
+            class="project-card reveal"
+            data-category="art"
+            data-title="Modeling and Animation Kit"
+            data-type="3D / motion"
+            data-stack="Modeling, animation, game-ready asset direction"
+            data-role="Asset style, animation timing, presentation polish"
+            data-summary="A game-ready visual direction for models, props, animation loops, ability effects, and presentation moments that support gameplay instead of distracting from it."
+          >
+            <div class="project-visual visual-orange">
+              <span class="visual-chip">ART</span>
+              <div class="model-glyph" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="project-body">
+              <p class="project-type">Modeling / animation</p>
+              <h3>Modeling and Animation Kit</h3>
+              <p>Game-ready assets, animation loops, props, and motion polish.</p>
+              <button class="text-button" type="button">Open Case Study</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section arena-section" id="arena" aria-labelledby="arena-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Build arena</p>
+            <h2 id="arena-title">The kind of stuff I make.</h2>
+          </div>
+        </div>
+
+        <div class="arena-grid">
+          <article class="arena-card reveal">
+            <span class="arena-icon gamepad-icon" aria-hidden="true"></span>
+            <h3>Games</h3>
+            <p>Roblox, Steam, indie, AAA-inspired, first-party style systems.</p>
+          </article>
+          <article class="arena-card reveal">
+            <span class="arena-icon app-icon" aria-hidden="true"></span>
+            <h3>Apps</h3>
+            <p>Mobile-first tools, companion apps, dashboards, and clean flows.</p>
+          </article>
+          <article class="arena-card reveal">
+            <span class="arena-icon web-icon" aria-hidden="true"></span>
+            <h3>Websites</h3>
+            <p>Portfolios, launch pages, dashboards, and interactive web systems.</p>
+          </article>
+          <article class="arena-card reveal">
+            <span class="arena-icon cube-icon" aria-hidden="true"></span>
+            <h3>3D + Motion</h3>
+            <p>Modeling, animation timing, props, effects, and presentation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section stack-section" id="stack" aria-labelledby="stack-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">Stack</p>
+            <h2 id="stack-title">Code, tools, and craft.</h2>
+          </div>
+          <p class="section-note">
+            The stack is tuned for game logic, fast prototypes, production UI,
+            and creative systems.
+          </p>
+        </div>
+
+        <div class="skill-grid">
+          <div class="skill reveal"><span>Luau</span><strong>Roblox gameplay</strong><i style="--level: 94%"></i></div>
+          <div class="skill reveal"><span>Python</span><strong>Tools + automation</strong><i style="--level: 90%"></i></div>
+          <div class="skill reveal"><span>C++</span><strong>Game systems</strong><i style="--level: 88%"></i></div>
+          <div class="skill reveal"><span>C</span><strong>Low-level logic</strong><i style="--level: 78%"></i></div>
+          <div class="skill reveal"><span>JS</span><strong>Web interactions</strong><i style="--level: 92%"></i></div>
+          <div class="skill reveal"><span>3D</span><strong>Models + animation</strong><i style="--level: 86%"></i></div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="reveal">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Have a game, app, or website idea?</h2>
+          <p>
+            Reach out at <strong>devrynox@gmail.com</strong>. The main button opens
+            your device email app, and the Gmail button opens Gmail in the browser.
+          </p>
+        </div>
+        <div class="contact-actions reveal">
+          <a
+            class="button primary magnetic"
+            href="mailto:devrynox@gmail.com?subject=Project%20Inquiry%20for%20Devrynox"
+          >
+            <span class="button-icon mail-icon" aria-hidden="true"></span>
+            Start a Project
+          </a>
+          <a
+            class="button secondary magnetic"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=devrynox@gmail.com&su=Project%20Inquiry%20for%20Devrynox"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="button-icon gmail-icon" aria-hidden="true"></span>
+            Open Gmail
+          </a>
+          <button class="button ghost magnetic" id="copyEmailContact" type="button">
+            <span class="button-icon copy-icon" aria-hidden="true"></span>
+            Copy Email
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" id="modalType">Project</p>
+          <h2 id="modalTitle">Project title</h2>
+        </div>
+        <button class="icon-button close-icon" id="modalClose" type="button" aria-label="Close project">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <p id="modalSummary"></p>
+      <dl class="modal-meta">
+        <div>
+          <dt>Stack</dt>
+          <dd id="modalStack"></dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd id="modalRole"></dd>
+        </div>
+      </dl>
+    </dialog>
+
+    <dialog class="command-palette" id="commandPalette" aria-labelledby="paletteTitle">
+      <div class="palette-head">
+        <h2 id="paletteTitle">Command Center</h2>
+        <button class="icon-button close-icon" id="paletteClose" type="button" aria-label="Close palette">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <input
+        id="commandSearch"
+        class="command-search"
+        type="search"
+        placeholder="Search actions"
+        autocomplete="off"
+      />
+      <div class="command-list" id="commandList" role="listbox"></div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
