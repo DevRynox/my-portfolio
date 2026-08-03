@@ -1,4 +1,6 @@
 const contactEmail = "devrynox@gmail.com";
+const discordUser = "DevRynox";
+const discordUserId = "1192530462481055775";
 const mailSubject = "Project Inquiry for Devrynox";
 const canvas = document.querySelector("#scene");
 const context = canvas.getContext("2d");
@@ -19,7 +21,6 @@ const modalFields = {
 };
 
 const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-let particles = [];
 let width = 0;
 let height = 0;
 let selectedCommand = 0;
@@ -29,12 +30,14 @@ const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(mailSubje
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent(mailSubject)}`;
 
 const commands = [
+  { label: "About Me", detail: "Jump to the about section", action: () => goTo("#about") },
   { label: "View Builds", detail: "Jump to project archive", action: () => goTo("#work") },
   { label: "Open Arena", detail: "Jump to what Devrynox makes", action: () => goTo("#arena") },
   { label: "View Stack", detail: "Jump to languages and skills", action: () => goTo("#stack") },
   { label: "Start a Project", detail: "Open device email app", action: openMailApp },
   { label: "Open Gmail", detail: "Compose in Gmail web", action: openGmail },
-  { label: "Copy Email", detail: contactEmail, action: copyEmail },
+{ label: "Copy Email", detail: contactEmail, action: copyEmail },
+  { label: "DM DevRynox", detail: "Open Discord profile", action: openDiscord },
   { label: "Switch Theme", detail: "Toggle night and day mode", action: switchTheme },
 ];
 
@@ -47,17 +50,6 @@ function resizeScene() {
   canvas.style.width = `${width}px`;
   canvas.style.height = `${height}px`;
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-  const count = Math.max(44, Math.floor(width / 22));
-  particles = Array.from({ length: count }, (_, index) => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    vx: -0.35 + Math.random() * 0.7,
-    vy: -0.35 + Math.random() * 0.7,
-    size: 1.5 + Math.random() * 3.5,
-    pulse: Math.random() * Math.PI * 2,
-    color: ["#36f3a5", "#52f6ff", "#ff3f55", "#ffd84d", "#a66cff"][index % 5],
-  }));
 }
 
 function drawGrid() {
@@ -90,54 +82,6 @@ function drawGrid() {
 function drawScene() {
   context.clearRect(0, 0, width, height);
   drawGrid();
-
-  const driftX = (pointer.x - width / 2) * 0.018;
-  const driftY = (pointer.y - height / 2) * 0.018;
-
-  particles.forEach((particle, index) => {
-    particle.x += particle.vx + driftX * 0.006;
-    particle.y += particle.vy + driftY * 0.006;
-    particle.pulse += 0.035;
-
-    if (particle.x > width + 40) particle.x = -40;
-    if (particle.x < -40) particle.x = width + 40;
-    if (particle.y > height + 40) particle.y = -40;
-    if (particle.y < -40) particle.y = height + 40;
-
-    context.save();
-    context.globalAlpha = 0.78;
-    context.fillStyle = particle.color;
-    context.shadowColor = particle.color;
-    context.shadowBlur = 18;
-    context.beginPath();
-    context.arc(
-      particle.x + driftX,
-      particle.y + driftY,
-      particle.size + Math.sin(particle.pulse) * 0.8,
-      0,
-      Math.PI * 2,
-    );
-    context.fill();
-    context.restore();
-
-    for (let next = index + 1; next < particles.length; next += 1) {
-      const other = particles[next];
-      const distance = Math.hypot(particle.x - other.x, particle.y - other.y);
-      if (distance < 140) {
-        context.save();
-        context.globalAlpha = (140 - distance) / 620;
-        context.strokeStyle = particle.color;
-        context.lineWidth = 1;
-        context.beginPath();
-        context.moveTo(particle.x + driftX, particle.y + driftY);
-        context.lineTo(other.x + driftX, other.y + driftY);
-        context.stroke();
-        context.restore();
-      }
-    }
-  });
-
-  animationFrame = requestAnimationFrame(drawScene);
 }
 
 function showToast(message) {
@@ -170,6 +114,11 @@ async function copyEmail() {
       window.location.href = mailtoUrl;
     }
   }
+}
+
+function openDiscord() {
+  window.open(`https://discord.com/users/${discordUserId}`, "_blank", "noopener,noreferrer");
+  showToast("Opening Discord profile");
 }
 
 function openMailApp() {
@@ -247,18 +196,36 @@ function renderCommands() {
     const item = document.createElement("button");
     item.type = "button";
     item.className = `command-item${index === selectedCommand ? " is-selected" : ""}`;
+    item.dataset.command = String(commands.indexOf(command));
     item.innerHTML = `<strong>${command.label}</strong><span>${command.detail}</span>`;
-    item.addEventListener("mouseenter", () => {
-      selectedCommand = index;
-      renderCommands();
-    });
-    item.addEventListener("click", () => command.action());
-    item.addEventListener("click", closePalette);
     commandList.append(item);
   });
 }
 
+commandList.addEventListener("mouseover", (event) => {
+  const item = event.target.closest(".command-item");
+  if (!item) return;
+  selectedCommand = [...commandList.children].indexOf(item);
+  commandList.querySelectorAll(".command-item").forEach((el, index) => {
+    el.classList.toggle("is-selected", index === selectedCommand);
+  });
+});
+
+commandList.addEventListener("click", (event) => {
+  const item = event.target.closest(".command-item");
+  if (!item) return;
+  const command = commands[Number(item.dataset.command)];
+  if (!command) return;
+  closePalette();
+  try {
+    command.action();
+  } catch {
+    showToast("Something went wrong");
+  }
+});
+
 function openPalette() {
+  if (commandPalette.open) return;
   commandSearch.value = "";
   selectedCommand = 0;
   renderCommands();
@@ -323,6 +290,7 @@ document.querySelector("#paletteClose").addEventListener("click", closePalette);
 document.querySelector("#modalClose").addEventListener("click", closeProject);
 document.querySelector("#copyEmailHero").addEventListener("click", copyEmail);
 document.querySelector("#copyEmailContact").addEventListener("click", copyEmail);
+document.querySelector("#discordContact").addEventListener("click", openDiscord);
 
 projectModal.addEventListener("close", () => {
   if (!commandPalette.open) document.body.classList.remove("modal-open");
